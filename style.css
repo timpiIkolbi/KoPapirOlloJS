@@ -10,7 +10,7 @@ body {
 }
 
 [hidden] {
-    display: none !important;
+    display: none;
 }
 
 .belepes {
@@ -60,7 +60,7 @@ body {
 .uzenet {
     min-height: 1.5em;
     margin: 10px 0;
-    color: #a51e1e !important;
+    color: #a51e1e ;
 }
 
 button {

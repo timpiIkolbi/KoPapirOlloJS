@@ -38,7 +38,6 @@ urlap.addEventListener('submit', (event) => {
   uzenet.textContent = '';
   document.getElementById('belepes').hidden = true;
   document.getElementById('jatek').hidden = false;
-  document.getElementById('udvozlet').textContent = `Sok sikert, ${jatekosNev}!`;
   document.getElementById('jatekosFelirat').textContent = jatekosNev;
   document.getElementById('jatekosPontNev').textContent = jatekosNev;
   ujJatek();
