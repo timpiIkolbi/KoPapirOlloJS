@@ -1,51 +1,54 @@
 <!DOCTYPE html>
 <html lang="hu">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Kő - Papír - Olló</title>
-    <link rel="stylesheet" href="style.css">
-    <script src="js.js" defer></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kő - Papír - Olló</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="js.js" defer></script>
 </head>
 <body>
-    <main class="belepes" id="belepes">
-        <form class="urlap" id="urlap" novalidate>
-            <h1>Bejelentkezés</h1>
-            <p>Add meg a felhasználónevedet és az email-címedet a játékhoz.</p>
+  <main class="belepes" id="belepes">
+    <form class="urlap" id="urlap" novalidate>
+      <h1>Játékos adatai</h1>
+      <p>Add meg a nevedet és az e-mail-címedet a játék megkezdéséhez!</p>
+      <label for="felhasznalonev">Játékos neve</label>
+      <input id="felhasznalonev" name="felhasznalonev" type="text" autocomplete="name" required maxlength="20" placeholder="8–20 betű">
+      <label for="email">E-mail-cím</label>
+      <input id="email" name="email" type="email" autocomplete="email" required placeholder="pelda@email.hu">
+      <p class="uzenet" id="uzenet" role="alert" aria-live="polite"></p>
+      <button type="submit">Játék indítása</button>
+    </form>
+  </main>
 
-            <label for="felhasznalonev">Felhasználónév</label>
-            <input id="felhasznalonev" name="felhasznalonev" type="text" autocomplete="username" required>
-
-            <label for="email">Email-cím</label>
-            <input id="email" name="email" type="email" autocomplete="email" required>
-
-            <p class="uzenet" id="uzenet" role="alert" aria-live="polite"></p>
-            <button type="submit">Belépés</button>
-        </form>
-    </main>
-
-    <div class="tartalom" id="jatek" hidden>
-        <div class="doboz">
-            <h1>Kő - Papír - Olló</h1>
-            <h2>Válassz!</h2>
-            <div class="kepek">
-
-                <img id="ko" onclick="valaszt('ko')" src="img/ko.png">
-                <img id="papir" onclick="valaszt('papir')" src="img/papir.png">
-                <img id="ollo" onclick="valaszt('ollo')" src="img/ollo.png">
-            </div>
-            <h2>Gép választása</h2>
-            <div class="kepek">
-                <img id="randomKep" src="img/ko.png">
-            </div>
-            
-            <h1>Eredmény: <label for="eredmeny">Eredmény</label></h1>
-            <button id="ujra">Újra</button>
-            <h3>Te pontod:</h3>
-            <label for="tePont">0</label>
-            <h3>Gép pontja:</h3>
-            <label for="gepPont">8</label>
+  <main class="tartalom" id="jatek" hidden>
+    <section class="doboz">
+      <h1>Kő – Papír – Olló</h1>
+      <p class="udvozlet" id="udvozlet"></p>
+      <p>Válassz egy képet! A gép véletlenszerűen választ.</p>
+      <div class="kepek valasztek" aria-label="Választható kézjelek">
+        <button class="valasztas" type="button" data-valaszt="ko" aria-label="Kő"><img src="img/ko.png" alt="Kő"></button>
+        <button class="valasztas" type="button" data-valaszt="papir" aria-label="Papír"><img src="img/papir.png" alt="Papír"></button>
+        <button class="valasztas" type="button" data-valaszt="ollo" aria-label="Olló"><img src="img/ollo.png" alt="Olló"></button>
+      </div>
+      <div class="eredmenyek">
+        <div class="jatekos">
+          <h2 id="jatekosFelirat">Játékos</h2>
+          <img id="jatekosKep" class="eredmenyKep" src="img/ko.png" alt="A játékos választása" hidden>
         </div>
-    </div>
+        <div class="gep">
+          <h2>Gép</h2>
+          <img id="randomKep" class="eredmenyKep" src="img/ko.png" alt="A gép választása" hidden>
+        </div>
+      </div>
+      <h2 id="eredmeny" aria-live="polite">Válassz a játék indításához!</h2>
+      <div class="pontok">
+        <p><span id="jatekosPontNev">Játékos</span> pontja: <strong id="tePont">0</strong></p>
+        <p>Gép pontja: <strong id="gepPont">0</strong></p>
+      </div>
+      <p class="cel">Az nyer, aki előbb eléri a 10 pontot!</p>
+      <button id="ujra" type="button">Újrakezdés</button>
+    </section>
+  </main>
 </body>
 </html>
