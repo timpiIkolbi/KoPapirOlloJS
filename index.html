@@ -5,30 +5,33 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Kő - Papír - Olló</title>
   <link rel="stylesheet" href="sstyle.css">
-  <script src="reg.js"></script>
+  <script src="reg.js" defer></script>
+  <script src="jatek.js" defer></script>
 </head>
 <body>
   <main class="belepes" id="belepes">
     <form class="urlap" id="urlap" novalidate>
       <h1>Játékos adatai</h1>
-      <p>Add meg a nevedet és az e-mail-címedet a játék megkezdéséhez!</p>
+      <p>Add meg a nevedet és az e-mail-címedet a játék megkezdéséhez</p>
       <label for="felhasznalonev">Játékos neve</label>
       <input id="felhasznalonev" name="felhasznalonev" type="text" autocomplete="name" required maxlength="20" placeholder="8–20 betű">
       <label for="email">E-mail-cím</label>
       <input id="email" name="email" type="email" autocomplete="email" required placeholder="pelda@email.hu">
-      <p class="uzenet" id="uzenet" role="alert" aria-live="polite"></p>
-      <button type="submit">Játék indítása</button>
+      <p class="uzenet" id="uzenet" role="alert"></p>
+      <button type="submit" id="belepesGomb">Belépés / Regisztráció</button>
     </form>
   </main>
 
   <main class="tartalom" id="jatek" hidden>
     <section class="doboz">
       <h1>Kő – Papír – Olló</h1>
-      <p>Válassz egy képet! A gép véletlenszerűen választ.</p>
       <div class="kepek valasztek" aria-label="Választható kézjelek">
-        <button class="valasztas" type="button" data-valaszt="ko" aria-label="Kő"><img src="img/ko.png" alt="Kő"></button>
-        <button class="valasztas" type="button" data-valaszt="papir" aria-label="Papír"><img src="img/papir.png" alt="Papír"></button>
-        <button class="valasztas" type="button" data-valaszt="ollo" aria-label="Olló"><img src="img/ollo.png" alt="Olló"></button>
+        <button class="valasztas" type="button" data-valaszt="ko" aria-label="Kő">
+          <img src="img/ko.png" alt="Kő"></button>
+        <button class="valasztas" type="button" data-valaszt="papir" aria-label="Papír">
+          <img src="img/papir.png" alt="Papír"></button>
+        <button class="valasztas" type="button" data-valaszt="ollo" aria-label="Olló">
+          <img src="img/ollo.png" alt="Olló"></button>
       </div>
       <div class="eredmenyek">
         <div class="jatekos">
@@ -40,12 +43,11 @@
           <img id="randomKep" class="eredmenyKep" src="img/ko.png" alt="A gép választása" hidden>
         </div>
       </div>
-      <h2 id="eredmeny" aria-live="polite">Válassz a játék indításához!</h2>
+      <h2 id="eredmeny">Válassz a játék indításához!</h2>
       <div class="pontok">
         <p><span id="jatekosPontNev">Játékos</span> pontja: <strong id="tePont">0</strong></p>
         <p>Gép pontja: <strong id="gepPont">0</strong></p>
       </div>
-      <p class="cel">Az nyer, aki előbb eléri a 10 pontot!</p>
       <button id="ujra" type="button">Újrakezdés</button>
     </section>
   </main>
